@@ -1,0 +1,480 @@
+
+
+/* =================================
+   PENGATURAN DASAR WEBSITE
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --hijau: #39ff14;
+    --hijau-gelap: #16b900;
+    --hitam: #050805;
+    --abu: #101810;
+    --putih: #ffffff;
+}
+
+body {
+    background: var(--hitam);
+    color: var(--putih);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =================================
+   NAVIGASI WEBSITE
+================================= */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: rgba(0,0,0,0.92);
+    border-bottom: 1px solid var(--hijau);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    color: var(--hijau);
+    font-size: 25px;
+    font-weight: bold;
+    text-shadow: 0 0 15px var(--hijau);
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--hijau);
+    text-shadow: 0 0 12px var(--hijau);
+}
+
+/* =================================
+   HEADER
+   GANTI VIDEO DI BAGIAN INI
+================================= */
+
+header {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Video latar belakang */
+.header-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Lapisan gelap agar tulisan terlihat */
+.header-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 1;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+}
+
+.header-content h1 {
+    font-size: clamp(42px, 8vw, 90px);
+    color: var(--hijau);
+    text-shadow: 0 0 15px var(--hijau),
+                 0 0 35px var(--hijau);
+    margin-bottom: 15px;
+}
+
+.header-content p {
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border: 2px solid var(--hijau);
+    background: var(--hijau);
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--hijau);
+    box-shadow: 0 0 25px var(--hijau);
+    transform: scale(1.08);
+}
+
+/* =================================
+   BAGIAN PROFIL
+   GANTI FOTO PROFIL DI SINI
+================================= */
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    color: var(--hijau);
+    text-shadow: 0 0 12px var(--hijau);
+    margin-bottom: 45px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+
+.profile img {
+    width: 280px;
+    max-width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 3px solid var(--hijau);
+    box-shadow: 0 0 25px rgba(57,255,20,0.35);
+}
+
+.profile-text {
+    max-width: 500px;
+    line-height: 1.8;
+}
+
+.profile-text h2 {
+    color: var(--hijau);
+    margin-bottom: 15px;
+}
+
+/* =================================
+   JADWAL WO
+   GANTI FOTO SETIAP HARI DI SINI
+================================= */
+
+#jadwal {
+    background: #0a100a;
+}
+
+.workout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.workout-card {
+    background: #101810;
+    border: 1px solid #254a20;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.35s;
+    cursor: pointer;
+}
+
+.workout-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--hijau);
+    box-shadow: 0 0 25px rgba(57,255,20,0.45);
+}
+
+.workout-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.workout-card:hover img {
+    transform: scale(1.06);
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    color: var(--hijau);
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.card-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #dddddd;
+}
+
+.focus {
+    color: var(--hijau) !important;
+    margin-top: 12px;
+}
+
+/* =================================
+   MOTIVASI
+   GANTI KATA-KATA MOTIVASI DI SINI
+================================= */
+
+#motivasi {
+    text-align: center;
+    background:
+        linear-gradient(rgba(0,0,0,0.82),rgba(0,0,0,0.9)),
+        url("images/header.jpg") center/cover;
+}
+
+.quote {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    border: 2px solid var(--hijau);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(57,255,20,0.3);
+}
+
+.quote h2 {
+    color: var(--hijau);
+    font-size: clamp(24px, 4vw, 38px);
+    margin-bottom: 20px;
+}
+
+.quote p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* =================================
+   GALERI FOTO
+   GANTI 4 FOTO GALERI DI SINI
+================================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 15px;
+    border: 2px solid #244b1c;
+    cursor: pointer;
+    position: relative;
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item:hover {
+    border-color: var(--hijau);
+    box-shadow: 0 0 22px var(--hijau);
+}
+
+/* Tampilan foto besar saat diklik */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 3px solid var(--hijau);
+    box-shadow: 0 0 30px var(--hijau);
+    border-radius: 12px;
+    animation: zoomIn 0.3s ease;
+}
+
+.close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: var(--hijau);
+    font-size: 45px;
+    cursor: pointer;
+}
+
+@keyframes zoomIn {
+    from {transform: scale(0.7); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+/* =================================
+   FOOTER
+   GANTI AKUN SOSIAL MEDIA DI SINI
+================================= */
+
+footer {
+    text-align: center;
+    background: #020402;
+    border-top: 2px solid var(--hijau);
+    padding: 45px 20px;
+}
+
+footer h2 {
+    color: var(--hijau);
+    margin-bottom: 20px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.social-links a {
+    text-decoration: none;
+    color: white;
+    border: 1px solid var(--hijau);
+    padding: 12px 20px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: black;
+    background: var(--hijau);
+    box-shadow: 0 0 18px var(--hijau);
+    transform: translateY(-5px);
+}
+
+footer small {
+    color: #999;
+}
+
+/* =================================
+   TOMBOL KEMBALI KE ATAS
+================================= */
+
+#topButton {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--hijau);
+    color: black;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 0 15px var(--hijau);
+    z-index: 999;
+}
+
+/* =================================
+   RESPONSIVE HP DAN TABLET
+================================= */
+
+@media(max-width: 850px) {
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    header {
+        min-height: 85vh;
+    }
+
+    section {
+        padding: 75px 5%;
+    }
+}
+
+@media(max-width: 500px) {
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .header-content p {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item img {
+        height: 230px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .profile img {
+        height: 280px;
+    }
+}
+
